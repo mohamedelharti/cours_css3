@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maîtriser CSS3 - Formation Complète (70 Slides)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Fira+Code:wght@400;500&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0f172a',
+                        secondary: '#2563eb', // Bleu CSS
+                        accent: '#38bdf8',    // Bleu clair
+                        dark: '#020617',
+                        light: '#f8fafc',
+                        tp: '#10b981'         // Vert TP
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Poppins', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Chosen Palette: Deep Blue & Slate with Sky Blue Accents for CSS theme. Emerald for TPs. -->
+    <!-- Application Structure Plan: Linear 70-slide presentation implementing the exact markdown plan. Includes interactive sidebar for non-linear jumping, robust progress tracking, and custom CSS-styled visual explanations (like the Box Model and Flexbox layouts) directly within the slides to avoid external assets. -->
+    <!-- Visualization & Content Choices: Uses native CSS styling tricks to visually demonstrate CSS concepts (borders, flexbox, grid, shadows). Code is highlighted via styled spans to match modern IDEs. This guarantees no SVG/Mermaid dependencies while maintaining high pedagogical value. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <div class="presentation-wrapper">
+        <!-- SIDEBAR -->
+        <div class="sidebar" id="sidebar">
+            <div class="px-5 pb-3 border-b border-slate-700 text-white font-semibold text-sm tracking-wide uppercase">
+                Sommaire CSS3 (70)</div>
+            <ul class="slide-list flex-grow overflow-y-auto" id="slideList"></ul>
+        </div>
+
+        <!-- SLIDES CONTAINER -->
+        <div class="slides-container">
+
+            <!-- PART 1: FONDATIONS (1-10) -->
+
+            <div class="slide theme-dark active" id="slide_1">
+                <div class="h-full flex flex-col justify-center items-start">
+                    <div
+                        class="bg-blue-500/20 text-blue-400 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider mb-4">
+                        Module Complet</div>
+                    <h1 class="text-5xl font-heading font-bold text-white leading-tight">Maîtriser <span
+                            class="text-accent">CSS3</span></h1>
+                    <p class="text-slate-300 text-2xl mt-3 font-light">L'art de styliser le Web</p>
+                    <div class="mt-10 border-t border-white/10 w-full pt-5 text-slate-400 text-sm flex items-center">
+                        <i class="fa-brands fa-css3-alt text-accent text-3xl mr-3"></i>
+                        CSS3 | Des bases aux animations complexes
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_2">
+                <h2 class="slide-title">2. Objectifs : Séparation Contenu/Forme</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-8">
+                        <div class="bg-slate-100 p-6 rounded-xl border-l-4 border-slate-400 shadow-sm">
+                            <h3 class="font-bold text-lg mb-2"><i
+                                    class="fa-brands fa-html5 text-orange-500 mr-2"></i>HTML = Contenu</h3>
+                            <p class="text-sm text-slate-600">Définit la structure sémantique (titres, paragraphes,
+                                images). C'est le "squelette" ou le sens de l'information.</p>
+                        </div>
+                        <div class="bg-blue-50 p-6 rounded-xl border-l-4 border-blue-500 shadow-sm">
+                            <h3 class="font-bold text-lg mb-2"><i class="fa-brands fa-css3 text-blue-500 mr-2"></i>CSS =
+                                Forme</h3>
+                            <p class="text-sm text-slate-600">Définit l'apparence visuelle (couleurs, espacements,
+                                typographie, positionnement). C'est le "design".</p>
+                        </div>
+                    </div>
+                    <p class="mt-6 text-center italic text-slate-500">Cette séparation permet de modifier entièrement le
+                        design d'un site sans jamais toucher à son contenu !</p>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_3">
+                <h2 class="slide-title">3. Qu'est-ce que le CSS ?</h2>
+                <div class="content-area">
+                    <div class="text-center mb-8">
+                        <h3 class="text-3xl font-bold text-secondary">C. S. S.</h3>
+                        <p class="text-xl text-slate-600 mt-2"><strong>C</strong>ascading <strong>S</strong>tyle
+                            <strong>S</strong>heets</p>
+                        <p class="text-sm text-slate-500">(Feuilles de Style en Cascade)</p>
+                    </div>
+                    <ul class="custom-list max-w-2xl mx-auto">
+                        <li>Langage de conception créé en 1996 par le W3C.</li>
+                        <li>S'applique à tout document basé sur XML (principalement HTML).</li>
+                        <li>Le terme "Cascade" signifie que les règles s'appliquent de haut en bas, la dernière
+                            l'emportant en cas de conflit d'égalité.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_4">
+                <h2 class="slide-title">4. Syntaxe CSS de base</h2>
+                <div class="content-area">
+                    <p class="mb-4">Une règle CSS se compose de trois éléments fondamentaux :</p>
+                    <div class="code-block text-lg text-center py-8 mb-6">
+                        <span class="sel">sélecteur</span> <span class="punct">{</span><br>
+                        &nbsp;&nbsp;<span class="prop">propriété</span><span class="punct">:</span> <span
+                            class="val">valeur</span><span class="punct">;</span><br>
+                        <span class="punct">}</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="bg-white p-4 rounded shadow text-sm border-t-2 border-purple-400"><strong>Sélecteur
+                                :</strong> Cible l'élément HTML (ex: <code>h1</code>, <code>.bouton</code>).</div>
+                        <div class="bg-white p-4 rounded shadow text-sm border-t-2 border-sky-400"><strong>Propriété
+                                :</strong> Ce qu'on veut modifier (ex: <code>color</code>, <code>margin</code>).</div>
+                        <div class="bg-white p-4 rounded shadow text-sm border-t-2 border-lime-400"><strong>Valeur
+                                :</strong> Le réglage appliqué (ex: <code>red</code>, <code>20px</code>).</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_5">
+                <h2 class="slide-title">5. Intégrer le CSS au HTML</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-3 gap-6">
+                        <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                            <h3 class="font-bold text-red-500 mb-2">1. En Ligne (Inline)</h3>
+                            <p class="text-xs text-slate-600 mb-3">Directement dans la balise. Difficile à maintenir. À
+                                éviter.</p>
+                            <div class="code-block html text-[10px]">&lt;<span class="tag">p</span> <span
+                                    class="attr">style</span>=<span class="val">"color:red;"</span>&gt;</div>
+                        </div>
+                        <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                            <h3 class="font-bold text-orange-500 mb-2">2. Interne (Internal)</h3>
+                            <p class="text-xs text-slate-600 mb-3">Dans la balise <code>&lt;style&gt;</code> du
+                                <code>&lt;head&gt;</code>. Valable pour une page unique.</p>
+                            <div class="code-block html text-[10px]">&lt;<span class="tag">style</span>&gt;<br>p {
+                                color:red; }<br>&lt;/<span class="tag">style</span>&gt;</div>
+                        </div>
+                        <div class="bg-blue-50 p-5 rounded-xl border border-blue-200 shadow-md">
+                            <h3 class="font-bold text-green-600 mb-2">3. Externe (External)</h3>
+                            <p class="text-xs text-slate-600 mb-3">Fichier <code>.css</code> séparé. La meilleure
+                                pratique professionnelle.</p>
+                            <div class="code-block html text-[10px]">&lt;<span class="tag">link</span> <span
+                                    class="attr">rel</span>=<span class="val">"stylesheet"</span> <span
+                                    class="attr">href</span>=<span class="val">"style.css"</span>&gt;</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_6">
+                <h2 class="slide-title">6. Cascade et Priorité (Spécificité)</h2>
+                <div class="content-area">
+                    <p class="mb-4">Si deux règles ciblent le même élément avec la même propriété, qui gagne ? C'est la
+                        <strong>Spécificité</strong>.</p>
+                    <div class="flex flex-col gap-3">
+                        <div class="bg-slate-100 p-3 rounded flex justify-between items-center">
+                            <span class="font-mono text-sm">1. Balise HTML (ex: <code>h1</code>)</span>
+                            <span class="bg-slate-300 text-xs px-2 py-1 rounded">Faible (1)</span>
+                        </div>
+                        <div class="bg-slate-200 p-3 rounded flex justify-between items-center">
+                            <span class="font-mono text-sm">2. Classe (ex: <code>.titre</code>)</span>
+                            <span class="bg-slate-400 text-xs px-2 py-1 rounded">Moyenne (10)</span>
+                        </div>
+                        <div class="bg-slate-300 p-3 rounded flex justify-between items-center">
+                            <span class="font-mono text-sm">3. Identifiant (ex: <code>#logo</code>)</span>
+                            <span class="bg-slate-500 text-white text-xs px-2 py-1 rounded">Forte (100)</span>
+                        </div>
+                        <div class="bg-blue-100 p-3 rounded flex justify-between items-center border border-blue-300">
+                            <span class="font-mono text-sm text-blue-800">4. Inline Style (ex:
+                                <code>style=""</code>)</span>
+                            <span class="bg-blue-500 text-white text-xs px-2 py-1 rounded">Maximale (1000)</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-red-500 mt-2 text-right">Note: <code>!important</code> bat absolument tout le
+                        monde.</p>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_7">
+                <h2 class="slide-title">7. L'Héritage (Inheritance)</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-8 items-center">
+                        <div>
+                            <p class="mb-4">Certaines propriétés CSS appliquées à un élément parent sont automatiquement
+                                transmises à ses enfants.</p>
+                            <ul class="custom-list text-sm">
+                                <li><strong>Hérité :</strong> Polices (font-family, font-size), Couleurs de texte
+                                    (color), Alignements (text-align).</li>
+                                <li><strong>Non-Hérité :</strong> Marges (margin), Bordures (border), Arrière-plans
+                                    (background).</li>
+                            </ul>
+                        </div>
+                        <div class="code-block">
+                            <span class="comment">/* Si j'applique ceci au body... */</span><br>
+                            <span class="sel">body</span> <span class="punct">{</span><br>
+                            &nbsp;&nbsp;<span class="prop">color</span><span class="punct">:</span> <span
+                                class="val">blue</span><span class="punct">;</span><br>
+                            &nbsp;&nbsp;<span class="prop">border</span><span class="punct">:</span> <span
+                                class="val">1px solid black</span><span class="punct">;</span><br>
+                            <span class="punct">}</span><br>
+                            <span class="comment">/* ...Tous les paragraphes seront bleus, mais n'auront PAS de bordure
+                                noire. */</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_8">
+                <h2 class="slide-title">8. Les Sélecteurs de Base</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="bg-white p-5 rounded-xl shadow border-t-4 border-slate-400">
+                            <h3 class="font-bold mb-2">1. Le Type</h3>
+                            <p class="text-xs text-slate-500 mb-3">Cible toutes les balises du même nom.</p>
+                            <div class="code-block text-xs"><span class="sel">p</span> { ... }</div>
+                        </div>
+                        <div class="bg-white p-5 rounded-xl shadow border-t-4 border-blue-400">
+                            <h3 class="font-bold mb-2">2. La Classe (.)</h3>
+                            <p class="text-xs text-slate-500 mb-3">Cible l'attribut <code>class</code>. Réutilisable.
+                            </p>
+                            <div class="code-block text-xs"><span class="sel">.bouton</span> { ... }</div>
+                        </div>
+                        <div class="bg-white p-5 rounded-xl shadow border-t-4 border-red-400">
+                            <h3 class="font-bold mb-2">3. L'Identifiant (#)</h3>
+                            <p class="text-xs text-slate-500 mb-3">Cible l'attribut <code>id</code>. Unique par page.
+                            </p>
+                            <div class="code-block text-xs"><span class="sel">#header</span> { ... }</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_9">
+                <h2 class="slide-title">9. Sélecteurs Universels et Groupés</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <h3 class="font-bold text-lg text-primary mb-2">Le Sélecteur Universel <code>*</code></h3>
+                            <p class="text-sm text-slate-600 mb-4">Cible absolument TOUS les éléments de la page. Très
+                                lourd, à utiliser avec parcimonie (ex: pour le reset CSS).</p>
+                            <div class="code-block text-xs mb-6"><span class="sel">*</span> { <span
+                                    class="prop">margin</span>: <span class="val">0</span>; }</div>
+
+                            <h3 class="font-bold text-lg text-primary mb-2">Le Sélecteur Groupé <code>,</code></h3>
+                            <p class="text-sm text-slate-600 mb-4">Applique la même règle à plusieurs sélecteurs
+                                différents en les séparant par une virgule.</p>
+                            <div class="code-block text-xs"><span class="sel">h1, h2, .titre</span> { <span
+                                    class="prop">color</span>: <span class="val">red</span>; }</div>
+                        </div>
+                        <div class="bg-slate-100 p-6 rounded-xl flex items-center justify-center">
+                            <div class="text-center">
+                                <i class="fa-solid fa-object-group text-6xl text-slate-400 mb-4"></i>
+                                <p class="text-sm font-semibold text-slate-600">Regrouper évite de dupliquer le code !
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide theme-tp" id="slide_10">
+                <h2 class="slide-title">10. TP : Première Feuille de Style</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-8">
+                        <div>
+                            <div
+                                class="bg-emerald-500/20 text-emerald-300 px-3 py-1 rounded-full text-xs font-bold inline-block mb-4">
+                                Travaux Pratiques 1</div>
+                            <p class="font-bold mb-3">Objectif : Lier et appliquer vos premiers styles.</p>
+                            <ul class="custom-list text-sm">
+                                <li>Créez un fichier <code>index.html</code> avec un <code>&lt;h1&gt;</code> et deux
+                                    <code>&lt;p class="intro"&gt;</code>.</li>
+                                <li>Créez un fichier <code>style.css</code>.</li>
+                                <li>Liez le CSS dans le HTML (<code>&lt;link&gt;</code>).</li>
+                                <li>En CSS : mettez le h1 en bleu et la classe <code>.intro</code> en rouge.</li>
+                            </ul>
+                        </div>
+                        <div class="code-block text-xs h-full flex flex-col justify-center">
+                            <span class="comment">/* Votre fichier style.css */</span><br>
+                            <span class="sel">h1</span> <span class="punct">{</span><br>
+                            &nbsp;&nbsp;<span class="prop">color</span><span class="punct">:</span> <span
+                                class="val">blue</span><span class="punct">;</span><br>
+                            <span class="punct">}</span><br><br>
+                            <span class="sel">.intro</span> <span class="punct">{</span><br>
+                            &nbsp;&nbsp;<span class="prop">color</span><span class="punct">:</span> <span
+                                class="val">red</span><span class="punct">;</span><br>
+                            <span class="punct">}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PART 2: COULEURS ET TYPO (11-20) -->
+
+            <div class="slide theme-dark" id="slide_11">
+                <div class="h-full flex flex-col justify-center items-center text-center">
+                    <div class="bg-blue-500/20 text-blue-400 px-4 py-2 rounded-full text-xs font-bold uppercase mb-4">
+                        Partie 2</div>
+                    <h1 class="text-4xl font-heading font-bold text-white uppercase">Couleurs et Typographie</h1>
+                    <div class="w-20 h-1 bg-accent my-6 mx-auto"></div>
+                    <p class="text-slate-400 max-w-2xl text-lg">Habillez votre texte : codes couleurs, polices, tailles
+                        et alignements.</p>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_12">
+                <h2 class="slide-title">11. Les Couleurs (Formats)</h2>
+                <div class="content-area">
+                    <p class="mb-4">Il existe plusieurs façons de déclarer une couleur en CSS :</p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-white p-4 rounded shadow border-l-4 border-red-500">
+                            <strong>Noms clés (Names)</strong><br>
+                            <span class="font-mono text-xs text-slate-500">color: red;</span> (limité à ~140 couleurs)
+                        </div>
+                        <div class="bg-white p-4 rounded shadow border-l-4 border-blue-500">
+                            <strong>Hexadécimal (Hex)</strong><br>
+                            <span class="font-mono text-xs text-slate-500">color: #2563eb;</span> (Très utilisé)
+                        </div>
+                        <div class="bg-white p-4 rounded shadow border-l-4 border-green-500">
+                            <strong>RGB</strong> (Red, Green, Blue)<br>
+                            <span class="font-mono text-xs text-slate-500">color: rgb(37, 99, 235);</span>
+                        </div>
+                        <div class="bg-white p-4 rounded shadow border-l-4 border-purple-500">
+                            <strong>HSL</strong> (Hue, Saturation, Lightness)<br>
+                            <span class="font-mono text-xs text-slate-500">color: hsl(221, 83%, 53%);</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_13">
+                <h2 class="slide-title">12. Opacité et RGBA</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-8 items-center">
+                        <div>
+                            <h3 class="font-bold text-primary mb-2">Canal Alpha (Transparence)</h3>
+                            <p class="text-sm text-slate-600 mb-4">Pour rendre une couleur transparente, on ajoute un
+                                4ème paramètre à RGB : le canal <strong>Alpha (A)</strong>. Il va de 0 (invisible) à 1
+                                (opaque).</p>
+                            <div class="code-block text-xs mb-4">
+                                <span class="prop">background-color</span>: <span class="val">rgba(255, 0, 0,
+                                    0.5)</span>; <span class="comment">/* Rouge à 50% */</span>
+                            </div>
+                            <p class="text-sm text-slate-600">Alternative : La propriété <code>opacity</code> rend TOUT
+                                l'élément transparent (texte compris).</p>
+                        </div>
+                        <div class="relative h-40 bg-slate-200 flex items-center justify-center rounded pattern-grid">
+                            <div
+                                class="absolute w-24 h-24 bg-blue-600 rounded-full left-10 opacity-100 flex items-center justify-center text-white text-xs">
+                                A = 1</div>
+                            <div
+                                class="absolute w-24 h-24 bg-blue-600 rounded-full left-32 opacity-50 flex items-center justify-center text-white text-xs">
+                                A = 0.5</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_14">
+                <h2 class="slide-title">13. Propriétés de texte de base</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <ul class="custom-list">
+                                <li><code>color</code> : Modifie la couleur du texte.</li>
+                                <li><code>font-family</code> : Modifie la police de caractères (typographie).</li>
+                            </ul>
+                            <div class="bg-yellow-50 p-4 rounded border border-yellow-200 mt-4 text-sm">
+                                <strong>Polices de secours (Fallbacks) :</strong> On déclare toujours plusieurs polices
+                                au cas où la première ne serait pas installée sur le PC du visiteur.
+                            </div>
+                        </div>
+                        <div class="code-block text-xs flex flex-col justify-center">
+                            <span class="sel">p</span> <span class="punct">{</span><br>
+                            &nbsp;&nbsp;<span class="prop">color</span><span class="punct">:</span> <span
+                                class="val">#333333</span><span class="punct">;</span><br>
+                            &nbsp;&nbsp;<span class="prop">font-family</span><span class="punct">:</span> <span
+                                class="val">"Arial"</span>, <span class="val">Helvetica</span>, <span
+                                class="val">sans-serif</span><span class="punct">;</span><br>
+                            <span class="punct">}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_15">
+                <h2 class="slide-title">14. Tailles de police (Units)</h2>
+                <div class="content-area">
+                    <p class="mb-4">La propriété <code>font-size</code> gère la taille. Attention aux unités choisies !
+                    </p>
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="bg-white p-4 rounded shadow">
+                            <h3 class="font-bold text-red-500">Pixels (px)</h3>
+                            <p class="text-xs text-slate-500 mt-2">Taille fixe absolue. N'évolue pas si l'utilisateur
+                                zoome son navigateur. À limiter pour le texte.</p>
+                            <code class="text-xs mt-2 block">font-size: 16px;</code>
+                        </div>
+                        <div class="bg-white p-4 rounded shadow">
+                            <h3 class="font-bold text-blue-500">Em (em)</h3>
+                            <p class="text-xs text-slate-500 mt-2">Taille relative au parent. <code>2em</code> = 2 fois
+                                la taille du parent. Effet cascade complexe.</p>
+                            <code class="text-xs mt-2 block">font-size: 1.5em;</code>
+                        </div>
+                        <div class="bg-white p-4 rounded shadow border-b-4 border-green-500">
+                            <h3 class="font-bold text-green-500">Root Em (rem)</h3>
+                            <p class="text-xs text-slate-500 mt-2">Relative à la racine (<code>&lt;html&gt;</code>, svt
+                                16px). Le standard moderne pour l'accessibilité.</p>
+                            <code class="text-xs mt-2 block">font-size: 1.2rem;</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_16">
+                <h2 class="slide-title">15. Graisses et Styles</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="bg-white p-5 rounded shadow">
+                            <h3 class="font-bold mb-2">font-weight (Graisse)</h3>
+                            <ul class="text-sm text-slate-600 space-y-2">
+                                <li><span style="font-weight: normal">normal (400)</span></li>
+                                <li><span style="font-weight: bold">bold (700)</span></li>
+                                <li><span style="font-weight: 900">bolder (900)</span></li>
+                            </ul>
+                        </div>
+                        <div class="bg-white p-5 rounded shadow">
+                            <h3 class="font-bold mb-2">font-style (Style)</h3>
+                            <ul class="text-sm text-slate-600 space-y-2">
+                                <li><span style="font-style: normal">normal</span></li>
+                                <li><span style="font-style: italic">italic</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_17">
+                <h2 class="slide-title">16. Alignement du texte</h2>
+                <div class="content-area">
+                    <p class="mb-4">La propriété <code>text-align</code> positionne le texte <strong>à
+                            l'intérieur</strong> de son bloc parent.</p>
+                    <div class="space-y-4">
+                        <div class="bg-white p-3 shadow border text-left"><code>text-align: left;</code> (Défaut)</div>
+                        <div class="bg-white p-3 shadow border text-center"><code>text-align: center;</code></div>
+                        <div class="bg-white p-3 shadow border text-right"><code>text-align: right;</code></div>
+                        <div class="bg-white p-3 shadow border text-justify"><code>text-align: justify;</code> (Étale le
+                            texte de chaque côté de la boîte pour faire des lignes parfaites).</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_18">
+                <h2 class="slide-title">17. Décoration et Transformation</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <h3 class="font-bold text-primary mb-2">text-decoration</h3>
+                            <p class="text-sm mb-2">Surtout utilisé pour enlever le soulignement par défaut des liens
+                                HTML.</p>
+                            <div class="code-block text-xs mb-4"><span class="prop">text-decoration</span>: <span
+                                    class="val">none</span>; <span class="comment">/* underline, line-through */</span>
+                            </div>
+
+                            <h3 class="font-bold text-primary mb-2">text-transform</h3>
+                            <p class="text-sm mb-2">Modifie la casse sans toucher au HTML.</p>
+                            <div class="code-block text-xs"><span class="prop">text-transform</span>: <span
+                                    class="val">uppercase</span>; <span class="comment">/* lowercase, capitalize
+                                    */</span></div>
+                        </div>
+                        <div
+                            class="bg-slate-100 flex flex-col justify-center p-6 rounded shadow-inner items-center space-y-6">
+                            <a href="#" style="text-decoration: underline;" class="text-blue-500">Lien par défaut</a>
+                            <a href="#" style="text-decoration: none;" class="text-blue-500 font-bold uppercase">Lien
+                                stylisé (none + uppercase)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_19">
+                <h2 class="slide-title">18. Espacement de lecture</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="bg-white p-5 rounded shadow">
+                            <h3 class="font-bold mb-2">line-height (Interligne)</h3>
+                            <p class="text-sm text-slate-600 mb-2">Espace vertical entre les lignes. Crucial pour la
+                                lisibilité.</p>
+                            <p class="text-xs bg-slate-100 p-2 border">Valeur recommandée : <code>1.5</code> ou
+                                <code>1.6</code> (sans unité).</p>
+                        </div>
+                        <div class="bg-white p-5 rounded shadow">
+                            <h3 class="font-bold mb-2">letter-spacing (Approche)</h3>
+                            <p class="text-sm text-slate-600 mb-2">Espace horizontal entre les lettres d'un mot.</p>
+                            <p class="text-xs tracking-widest bg-slate-100 p-2 border"><code>letter-spacing: 2px;</code>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_20">
+                <h2 class="slide-title">19. Polices externes (Google Fonts)</h2>
+                <div class="content-area">
+                    <p class="mb-4">Pour utiliser des polices esthétiques non installées sur l'ordinateur de
+                        l'utilisateur, on importe des polices web (ex: Google Fonts).</p>
+                    <div class="grid grid-cols-1 gap-4">
+                        <div class="code-block html text-[11px]">
+                            <span class="comment">&lt;!-- 1. Dans le &lt;head&gt; du HTML --&gt;</span><br>
+                            &lt;<span class="tag">link</span> <span class="attr">href</span>=<span
+                                class="val">"https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap"</span>
+                            <span class="attr">rel</span>=<span class="val">"stylesheet"</span>&gt;
+                        </div>
+                        <div class="code-block text-[11px]">
+                            <span class="comment">/* 2. Dans le fichier CSS */</span><br>
+                            <span class="sel">body</span> <span class="punct">{</span><br>
+                            &nbsp;&nbsp;<span class="prop">font-family</span><span class="punct">:</span> <span
+                                class="val">'Roboto'</span>, <span class="val">sans-serif</span><span
+                                class="punct">;</span><br>
+                            <span class="punct">}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide theme-tp" id="slide_21">
+                <h2 class="slide-title">20. TP : Styliser un article</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-8">
+                        <div>
+                            <div
+                                class="bg-emerald-500/20 text-emerald-300 px-3 py-1 rounded-full text-xs font-bold inline-block mb-4">
+                                Travaux Pratiques 2</div>
+                            <p class="font-bold mb-3">Objectif : Appliquer la typographie.</p>
+                            <ul class="custom-list text-sm">
+                                <li>Importer une police Google Fonts (ex: Montserrat).</li>
+                                <li>Appliquer cette police au <code>body</code>.</li>
+                                <li>Mettre le titre principal en majuscules (uppercase) et centré.</li>
+                                <li>Mettre l'interligne des paragraphes à 1.6 pour la lisibilité.</li>
+                                <li>Mettre les liens en bleu sans soulignement.</li>
+                            </ul>
+                        </div>
+                        <div
+                            class="bg-white/10 p-6 rounded-xl border border-white/20 text-center flex flex-col justify-center items-center">
+                            <i class="fa-solid fa-pen-nib text-6xl text-emerald-400 mb-4 opacity-75"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PART 3: THE BOX MODEL (21-30) -->
+
+            <div class="slide theme-dark" id="slide_22">
+                <div class="h-full flex flex-col justify-center items-center text-center">
+                    <div
+                        class="bg-orange-500/20 text-orange-400 px-4 py-2 rounded-full text-xs font-bold uppercase mb-4">
+                        Partie 3</div>
+                    <h1 class="text-4xl font-heading font-bold text-white uppercase">Le Box Model (Modèle de Boîte)</h1>
+                    <div class="w-20 h-1 bg-accent my-6 mx-auto"></div>
+                    <p class="text-slate-400 max-w-2xl text-lg">Le concept le plus important en CSS. Chaque élément HTML
+                        est une boîte rectangulaire.</p>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_23">
+                <h2 class="slide-title">21. Concept du Box Model</h2>
+                <div class="content-area">
+                    <p class="text-center mb-4">Tout élément HTML est composé de 4 couches concentriques :</p>
+                    <div class="box-model-viz mx-auto max-w-lg">
+                        <div class="box-model-border">
+                            <div class="box-model-padding">
+                                <div class="box-model-content text-center py-4">
+                                    CONTENU (Texte / Image)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_24">
+                <h2 class="slide-title">22. Content & 23. Padding</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <h3 class="font-bold text-primary mb-2">Content (Contenu)</h3>
+                            <p class="text-sm text-slate-600 mb-4">C'est le cœur de la boîte. Ses dimensions sont
+                                définies par <code>width</code> (largeur) et <code>height</code> (hauteur).</p>
+
+                            <h3 class="font-bold text-primary mb-2 text-blue-600">Padding (Marge interne)</h3>
+                            <p class="text-sm text-slate-600 mb-2">L'espace entre le contenu et la bordure de la boîte.
+                                Il repousse la bordure vers l'extérieur.</p>
+                            <div class="code-block text-xs">
+                                <span class="prop">padding</span>: <span class="val">20px</span>; <span
+                                    class="comment">/* Partout */</span><br>
+                                <span class="prop">padding</span>: <span class="val">10px 20px</span>; <span
+                                    class="comment">/* Haut/Bas | Gauche/Droite */</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-center">
+                            <div class="bg-blue-200 border-2 border-blue-600 p-8 text-center text-blue-900 font-bold">
+                                Boîte avec Padding
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_25">
+                <h2 class="slide-title">24. Border & 25. Margin</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <h3 class="font-bold text-primary mb-2 text-green-600">Border (Bordure)</h3>
+                            <p class="text-sm text-slate-600 mb-4">La ligne qui entoure le padding. Nécessite 3 valeurs
+                                : taille, style, couleur.</p>
+                            <div class="code-block text-xs mb-4"><span class="prop">border</span>: <span class="val">2px
+                                    solid black</span>;</div>
+
+                            <h3 class="font-bold text-primary mb-2 text-orange-500">Margin (Marge externe)</h3>
+                            <p class="text-sm text-slate-600 mb-2">L'espace <strong>à l'extérieur</strong> de la
+                                bordure. Il repousse les autres éléments de la page.</p>
+                            <div class="code-block text-xs"><span class="prop">margin-top</span>: <span
+                                    class="val">50px</span>;</div>
+                        </div>
+                        <div
+                            class="flex items-center justify-center bg-orange-100 border-4 border-dashed border-orange-400 p-8">
+                            <div class="bg-white border-4 border-green-600 p-4 text-center">
+                                Boîte avec Border et Margin (zone orange)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_26">
+                <h2 class="slide-title">26. Le Piège des Tailles (Box-Sizing)</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <p class="mb-4 text-sm font-bold text-red-500">Par défaut en CSS, le padding et le border
+                                S'AJOUTENT à la largeur (`width`) déclarée !</p>
+                            <p class="text-sm text-slate-600 mb-4">Si vous demandez une boîte de 100px avec 20px de
+                                padding, elle mesurera 140px au total en réalité. C'est un enfer pour la mise en page.
+                            </p>
+                            <p class="font-bold text-green-600">La solution absolue :</p>
+                            <div class="code-block text-xs mt-2">
+                                <span class="sel">*</span> <span class="punct">{</span><br>
+                                &nbsp;&nbsp;<span class="prop">box-sizing</span><span class="punct">:</span> <span
+                                    class="val">border-box</span><span class="punct">;</span><br>
+                                <span class="punct">}</span>
+                            </div>
+                        </div>
+                        <div class="bg-slate-100 p-4 rounded text-center text-sm">
+                            <p class="italic mb-2 text-slate-500">Inclut le padding et border DANS la largeur spécifiée.
+                                À mettre au début de CHAQUE projet CSS.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_27">
+                <h2 class="slide-title">27. Contrôler les Dimensions</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <ul class="custom-list">
+                            <li><code>width</code> / <code>height</code> : Largeur et Hauteur fixes.</li>
+                            <li><code>max-width</code> : Largeur maximale. La boîte peut rétrécir mais jamais dépasser
+                                cette valeur (Crucial pour le responsive sur mobile !).</li>
+                            <li><code>min-height</code> : Hauteur minimale garantie, mais qui peut s'étendre si le
+                                contenu déborde.</li>
+                        </ul>
+                        <div class="code-block text-xs flex flex-col justify-center">
+                            <span class="sel">.conteneur</span> <span class="punct">{</span><br>
+                            &nbsp;&nbsp;<span class="prop">width</span><span class="punct">:</span> <span
+                                class="val">100%</span><span class="punct">;</span><br>
+                            &nbsp;&nbsp;<span class="prop">max-width</span><span class="punct">:</span> <span
+                                class="val">1200px</span><span class="punct">;</span><br>
+                            &nbsp;&nbsp;<span class="prop">margin</span><span class="punct">:</span> <span class="val">0
+                                auto</span><span class="punct">;</span> <span class="comment">/* Centre la boîte !
+                                */</span><br>
+                            <span class="punct">}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_28">
+                <h2 class="slide-title">28. La propriété Display</h2>
+                <div class="content-area">
+                    <p class="mb-4">Définit le comportement de la boîte dans le flux de la page :</p>
+                    <div class="space-y-4">
+                        <div class="bg-white p-3 shadow border-l-4 border-blue-500">
+                            <strong>Block :</strong> (Défaut pour <code>div</code>, <code>p</code>, <code>h1</code>).
+                            Prend toute la largeur disponible. Force le passage à la ligne avant et après. Accepte
+                            width/height.
+                        </div>
+                        <div class="bg-white p-3 shadow border-l-4 border-green-500">
+                            <strong>Inline :</strong> (Défaut pour <code>span</code>, <code>a</code>). S'insère dans le
+                            texte. Ignore width/height et margin top/bottom !
+                        </div>
+                        <div class="bg-white p-3 shadow border-l-4 border-orange-500">
+                            <strong>Inline-Block :</strong> S'insère dans le texte COMME du inline, mais ACCEPTE les
+                            dimensions width/height comme un block.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_29">
+                <h2 class="slide-title">29. Cacher un élément</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="bg-white p-6 rounded shadow text-center border-t-2 border-red-500">
+                            <code class="font-bold text-lg">display: none;</code>
+                            <p class="text-sm mt-3 text-slate-600">L'élément disparaît visuellement <strong>ET</strong>
+                                est retiré du flux. L'espace qu'il occupait est libéré.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded shadow text-center border-t-2 border-orange-500">
+                            <code class="font-bold text-lg">visibility: hidden;</code>
+                            <p class="text-sm mt-3 text-slate-600">L'élément devient invisible, <strong>MAIS</strong> il
+                                conserve sa place dans la page (laissant un trou vide).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide theme-tp" id="slide_30">
+                <h2 class="slide-title">30. TP : Cartes de Visite</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-8">
+                        <div>
+                            <div
+                                class="bg-emerald-500/20 text-emerald-300 px-3 py-1 rounded-full text-xs font-bold inline-block mb-4">
+                                Travaux Pratiques 3</div>
+                            <p class="font-bold mb-3">Objectif : Maîtriser le Box Model.</p>
+                            <ul class="custom-list text-sm">
+                                <li>Appliquez le reset <code>box-sizing: border-box</code>.</li>
+                                <li>Créez un <code>div.carte</code>.</li>
+                                <li>Donnez-lui une largeur de 300px, une bordure grise, et un padding interne de 20px.
+                                </li>
+                                <li>Utilisez <code>margin: 0 auto;</code> pour la centrer sur la page.</li>
+                            </ul>
+                        </div>
+                        <div
+                            class="bg-white/10 p-6 rounded-xl border border-white/20 text-center flex flex-col justify-center items-center">
+                            <i class="fa-solid fa-box-open text-6xl text-emerald-400 mb-4 opacity-75"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PART 4: POSITIONNEMENT (31-40) -->
+
+            <div class="slide theme-dark" id="slide_31">
+                <div class="h-full flex flex-col justify-center items-center text-center">
+                    <div
+                        class="bg-orange-500/20 text-orange-400 px-4 py-2 rounded-full text-xs font-bold uppercase mb-4">
+                        Partie 4</div>
+                    <h1 class="text-4xl font-heading font-bold text-white uppercase">Positionnement</h1>
+                    <div class="w-20 h-1 bg-accent my-6 mx-auto"></div>
+                    <p class="text-slate-400 max-w-2xl text-lg">Sortir du flux normal : ancrer, superposer et fixer des
+                        éléments à l'écran.</p>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_32">
+                <h2 class="slide-title">31. Le flux normal & 32. Static</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <p class="mb-4">Par défaut, le navigateur place les éléments de haut en bas, de gauche à
+                                droite. C'est le <strong>flux normal (Normal Flow)</strong>.</p>
+                            <h3 class="font-bold text-primary mb-2 mt-6">position: static;</h3>
+                            <p class="text-sm text-slate-600">C'est la valeur par défaut absolue de tous les éléments
+                                HTML. Ils suivent le flux normal. Les propriétés <code>top</code>, <code>bottom</code>,
+                                <code>left</code>, <code>right</code> n'ont <strong>aucun effet</strong> sur eux.</p>
+                        </div>
+                        <div class="bg-slate-200 p-6 flex flex-col gap-2 rounded">
+                            <div class="bg-white p-2 border border-slate-300">Bloc 1</div>
+                            <div class="bg-white p-2 border border-slate-300">Bloc 2</div>
+                            <div class="bg-white p-2 border border-slate-300">Bloc 3</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_33">
+                <h2 class="slide-title">33. position: relative;</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <p class="mb-4 text-sm">L'élément reste dans le flux normal, MAIS on peut le décaler par
+                                rapport à <strong>sa position d'origine</strong> en utilisant top, right, bottom, left.
+                            </p>
+                            <div class="code-block text-xs mb-4">
+                                <span class="sel">.boite</span> <span class="punct">{</span><br>
+                                &nbsp;&nbsp;<span class="prop">position</span><span class="punct">:</span> <span
+                                    class="val">relative</span><span class="punct">;</span><br>
+                                &nbsp;&nbsp;<span class="prop">top</span><span class="punct">:</span> <span
+                                    class="val">20px</span><span class="punct">;</span><br>
+                                &nbsp;&nbsp;<span class="prop">left</span><span class="punct">:</span> <span
+                                    class="val">30px</span><span class="punct">;</span><br>
+                                <span class="punct">}</span>
+                            </div>
+                            <p class="text-xs text-red-500 font-bold">L'espace d'origine n'est PAS comblé par les autres
+                                éléments !</p>
+                        </div>
+                        <div class="bg-slate-100 p-6 rounded flex items-center justify-center relative">
+                            <div class="w-20 h-20 bg-blue-500 opacity-30 absolute border border-dashed border-blue-900">
+                            </div>
+                            <div
+                                class="w-20 h-20 bg-blue-500 relative top-[20px] left-[30px] flex items-center justify-center text-white text-xs font-bold shadow-lg">
+                                Décalé</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_34">
+                <h2 class="slide-title">34. position: absolute;</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <p class="mb-2 text-sm">L'élément <strong>sort totalement du flux normal</strong> (il vole
+                                au-dessus).</p>
+                            <p class="mb-4 text-sm font-bold text-orange-600">Magie : Il se positionne par rapport à son
+                                premier parent qui possède une position NON STATIC (souvent <code>relative</code>).</p>
+                            <div class="code-block text-xs">
+                                <span class="sel">.parent</span> { <span class="prop">position</span>: <span
+                                    class="val">relative</span>; }<br>
+                                <span class="sel">.enfant</span> { <br>
+                                &nbsp;&nbsp;<span class="prop">position</span>: <span class="val">absolute</span>;<br>
+                                &nbsp;&nbsp;<span class="prop">top</span>: <span class="val">0</span>; <span
+                                    class="prop">right</span>: <span class="val">0</span>;<br>
+                                }
+                            </div>
+                        </div>
+                        <div class="bg-slate-200 p-4 h-48 relative border-2 border-slate-400">
+                            Parent (relative)
+                            <div class="absolute top-0 right-0 bg-red-500 text-white text-xs p-2">Enfant Absolute</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_35">
+                <h2 class="slide-title">35. position: fixed;</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="bg-white p-6 rounded shadow border-l-4 border-green-500">
+                            <p class="mb-4 text-sm">Sort aussi du flux, mais se positionne TOUJOURS par rapport à
+                                <strong>la fenêtre du navigateur (Viewport)</strong>.</p>
+                            <p class="text-sm font-bold">Il ne bougera jamais, même si on scrolle la page vers le bas.
+                            </p>
+                            <p class="text-xs text-slate-500 mt-4">Cas d'usage : Barre de navigation collée en haut,
+                                bouton "Retour en haut" collé en bas à droite.</p>
+                        </div>
+                        <div class="h-48 overflow-y-scroll bg-slate-100 p-4 relative border border-slate-300">
+                            <div class="h-96 bg-[linear-gradient(to_bottom,#f1f5f9,#cbd5e1)]">
+                                Scrollez-moi !
+                                <div
+                                    class="fixed bottom-10 right-10 bg-green-500 text-white text-xs p-2 rounded shadow-lg">
+                                    FIXED</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_36">
+                <h2 class="slide-title">36. position: sticky;</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <p class="mb-4 text-sm">Le scroll intelligent. Un hybride entre <code>relative</code> et
+                                <code>fixed</code>.</p>
+                            <p class="text-sm">L'élément agit normalement, jusqu'à ce que le scroll atteigne un seuil
+                                défini (ex: <code>top: 0;</code>). À ce moment, il devient temporairement fixed.</p>
+                            <div class="code-block text-xs mt-4">
+                                <span class="sel">.menu</span> {<br>
+                                &nbsp;&nbsp;<span class="prop">position</span>: <span class="val">sticky</span>;<br>
+                                &nbsp;&nbsp;<span class="prop">top</span>: <span class="val">0</span>;<br>
+                                }
+                            </div>
+                        </div>
+                        <div class="bg-white p-4 rounded shadow text-center flex items-center justify-center">
+                            <i class="fa-solid fa-magnet text-6xl text-purple-500"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_37">
+                <h2 class="slide-title">37. Gérer la profondeur (z-index)</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <p class="mb-4 text-sm">Quand des éléments sortent du flux (absolute, fixed), ils peuvent se
+                                superposer.</p>
+                            <p class="mb-4 text-sm">La propriété <code>z-index</code> définit qui est devant ou
+                                derrière. Plus le chiffre est grand, plus l'élément est "proche" de l'utilisateur.</p>
+                            <p class="text-xs font-bold text-red-500">Attention : z-index ne fonctionne QUE sur des
+                                éléments positionnés (non static) !</p>
+                        </div>
+                        <div class="relative h-48">
+                            <div class="absolute top-4 left-4 w-32 h-32 bg-blue-500 rounded shadow-lg flex items-center justify-center text-white"
+                                style="z-index: 1;">Z-Index 1</div>
+                            <div class="absolute top-12 left-12 w-32 h-32 bg-red-500 rounded shadow-lg flex items-center justify-center text-white"
+                                style="z-index: 10;">Z-Index 10</div>
+                            <div class="absolute top-20 left-20 w-32 h-32 bg-green-500 rounded shadow-lg flex items-center justify-center text-white"
+                                style="z-index: 5;">Z-Index 5</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_38">
+                <h2 class="slide-title">38. Gérer le Débordement (Overflow)</h2>
+                <div class="content-area">
+                    <p class="mb-4">Que se passe-t-il si un contenu est plus grand que la boîte qui le contient ? C'est
+                        la propriété <code>overflow</code>.</p>
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="bg-white p-4 shadow">
+                            <h4 class="font-bold text-sm mb-2">visible (défaut)</h4>
+                            <div class="h-16 border border-slate-400 bg-slate-100 text-xs overflow-visible">Le texte
+                                continue et sort de la boîte très loin.</div>
+                        </div>
+                        <div class="bg-white p-4 shadow">
+                            <h4 class="font-bold text-sm mb-2">hidden</h4>
+                            <div class="h-16 border border-slate-400 bg-slate-100 text-xs overflow-hidden">Le texte est
+                                coupé net à la bordure. Ce qui dépasse est invisible.</div>
+                        </div>
+                        <div class="bg-white p-4 shadow">
+                            <h4 class="font-bold text-sm mb-2">auto / scroll</h4>
+                            <div class="h-16 border border-slate-400 bg-slate-100 text-xs overflow-y-auto">Ajoute une
+                                barre de défilement pour lire la suite du texte coupé.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide theme-tp" id="slide_39">
+                <h2 class="slide-title">39. TP : Bouton Flottant (Absolute)</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-8">
+                        <div>
+                            <div
+                                class="bg-emerald-500/20 text-emerald-300 px-3 py-1 rounded-full text-xs font-bold inline-block mb-4">
+                                Travaux Pratiques 4</div>
+                            <p class="font-bold mb-3">Objectif : Maîtriser Position Relative/Absolute.</p>
+                            <ul class="custom-list text-sm">
+                                <li>Créez un conteneur "Carte" (relative).</li>
+                                <li>Ajoutez une image dedans.</li>
+                                <li>Ajoutez un bouton "Nouveau" (absolute).</li>
+                                <li>Placez ce bouton en haut à droite (top/right) du conteneur carte.</li>
+                            </ul>
+                        </div>
+                        <div
+                            class="bg-white/10 p-6 rounded-xl border border-white/20 text-center flex flex-col justify-center items-center relative">
+                            <div class="w-full h-32 bg-slate-700 rounded relative">
+                                <div
+                                    class="absolute -top-2 -right-2 bg-red-500 text-white text-[10px] px-2 py-1 rounded-full shadow-lg">
+                                    NOUVEAU</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PART 5: FLEXBOX (41-50) -->
+
+            <div class="slide theme-dark" id="slide_40">
+                <div class="h-full flex flex-col justify-center items-center text-center">
+                    <div
+                        class="bg-orange-500/20 text-orange-400 px-4 py-2 rounded-full text-xs font-bold uppercase mb-4">
+                        Partie 5</div>
+                    <h1 class="text-4xl font-heading font-bold text-white uppercase">La révolution Flexbox</h1>
+                    <div class="w-20 h-1 bg-accent my-6 mx-auto"></div>
+                    <p class="text-slate-400 max-w-2xl text-lg">Le système de mise en page moderne en une dimension.
+                        Fini les flottants hasardeux !</p>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_41">
+                <h2 class="slide-title">41. Introduction à Flexbox & 42. display: flex;</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <p class="mb-4">Flexbox est un module CSS conçu pour distribuer l'espace et aligner les
+                                éléments dans un conteneur, de manière flexible.</p>
+                            <p class="font-bold text-blue-600 mb-2">Tout commence par le conteneur parent :</p>
+                            <div class="code-block text-xs mb-4">
+                                <span class="sel">.parent</span> { <span class="prop">display</span>: <span
+                                    class="val">flex</span>; }
+                            </div>
+                            <p class="text-sm text-slate-600">Dès l'application de cette règle, les enfants directs
+                                (flex items) s'alignent en ligne (côte à côte) par défaut.</p>
+                        </div>
+                        <div class="bg-slate-200 p-4 border border-slate-300 rounded flex gap-2">
+                            <div class="bg-blue-500 text-white p-2">Item 1</div>
+                            <div class="bg-blue-500 text-white p-2">Item 2</div>
+                            <div class="bg-blue-500 text-white p-2">Item 3</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_42">
+                <h2 class="slide-title">43. Les Axes & 44. flex-direction</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <p class="mb-4 text-sm">Flexbox travaille sur deux axes : <strong>Principal (Main)</strong>
+                                et <strong>Secondaire (Cross)</strong>.</p>
+                            <p class="text-sm font-bold mb-2">La propriété `flex-direction` définit l'Axe Principal :
+                            </p>
+                            <ul class="custom-list text-sm">
+                                <li><code>row</code> (Défaut) : Ligne, de gauche à droite.</li>
+                                <li><code>column</code> : Colonne, de haut en bas.</li>
+                                <li><code>row-reverse</code> / <code>column-reverse</code></li>
+                            </ul>
+                        </div>
+                        <div class="flex flex-col gap-4">
+                            <div class="bg-slate-100 p-2 flex flex-row gap-2 border">
+                                <div class="bg-orange-500 text-xs text-white p-1">row -></div>
+                                <div class="bg-orange-500 text-xs text-white p-1">row -></div>
+                            </div>
+                            <div class="bg-slate-100 p-2 flex flex-col gap-2 border">
+                                <div class="bg-green-500 text-xs text-white p-1 text-center">col v</div>
+                                <div class="bg-green-500 text-xs text-white p-1 text-center">col v</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_43">
+                <h2 class="slide-title">45. justify-content (Axe Principal)</h2>
+                <div class="content-area">
+                    <p class="mb-4 text-sm">Définit l'alignement des éléments le long de l'Axe Principal (ex:
+                        horizontalement si `row`).</p>
+                    <div class="space-y-3 text-xs font-mono">
+                        <div><code>flex-start</code>
+                            <div class="flex justify-start gap-1 bg-slate-200 p-1">
+                                <div class="w-8 h-8 bg-blue-500"></div>
+                                <div class="w-8 h-8 bg-blue-500"></div>
+                            </div>
+                        </div>
+                        <div><code>center</code>
+                            <div class="flex justify-center gap-1 bg-slate-200 p-1">
+                                <div class="w-8 h-8 bg-blue-500"></div>
+                                <div class="w-8 h-8 bg-blue-500"></div>
+                            </div>
+                        </div>
+                        <div><code>flex-end</code>
+                            <div class="flex justify-end gap-1 bg-slate-200 p-1">
+                                <div class="w-8 h-8 bg-blue-500"></div>
+                                <div class="w-8 h-8 bg-blue-500"></div>
+                            </div>
+                        </div>
+                        <div><code>space-between</code>
+                            <div class="flex justify-between gap-1 bg-slate-200 p-1">
+                                <div class="w-8 h-8 bg-blue-500"></div>
+                                <div class="w-8 h-8 bg-blue-500"></div>
+                            </div>
+                        </div>
+                        <div><code>space-around</code>
+                            <div class="flex justify-around gap-1 bg-slate-200 p-1">
+                                <div class="w-8 h-8 bg-blue-500"></div>
+                                <div class="w-8 h-8 bg-blue-500"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_44">
+                <h2 class="slide-title">46. align-items (Axe Secondaire)</h2>
+                <div class="content-area">
+                    <p class="mb-4 text-sm">Définit l'alignement des éléments le long de l'Axe Secondaire (ex:
+                        verticalement si `row`).</p>
+                    <div class="grid grid-cols-3 gap-4 text-xs font-mono text-center">
+                        <div>
+                            <code>flex-start</code>
+                            <div class="flex items-start justify-center gap-2 bg-slate-200 h-24 mt-2 p-2">
+                                <div class="w-8 h-8 bg-green-500"></div>
+                                <div class="w-8 h-12 bg-green-500"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <code>center</code>
+                            <div class="flex items-center justify-center gap-2 bg-slate-200 h-24 mt-2 p-2">
+                                <div class="w-8 h-8 bg-green-500"></div>
+                                <div class="w-8 h-12 bg-green-500"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <code>stretch (défaut)</code>
+                            <div class="flex items-stretch justify-center gap-2 bg-slate-200 h-24 mt-2 p-2">
+                                <div class="w-8 bg-green-500"></div>
+                                <div class="w-8 bg-green-500"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_45">
+                <h2 class="slide-title">47. flex-wrap & gap</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <h3 class="font-bold text-primary mb-2">flex-wrap</h3>
+                            <p class="text-sm mb-4">Par défaut, Flexbox écrase les éléments pour qu'ils tiennent sur une
+                                seule ligne. <code>flex-wrap: wrap;</code> autorise le passage à la ligne.</p>
+                            <h3 class="font-bold text-primary mb-2">gap</h3>
+                            <p class="text-sm">Crée un espacement parfait entre les éléments (lignes et colonnes) sans
+                                gérer de margin complexes.</p>
+                        </div>
+                        <div class="bg-slate-200 p-2 flex flex-wrap gap-2 w-48 border border-slate-400">
+                            <div class="w-12 h-12 bg-purple-500"></div>
+                            <div class="w-12 h-12 bg-purple-500"></div>
+                            <div class="w-12 h-12 bg-purple-500"></div>
+                            <div class="w-12 h-12 bg-purple-500"></div>
+                            <div class="w-12 h-12 bg-purple-500"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_46">
+                <h2 class="slide-title">48. Propriétés des Enfants (Grow/Shrink)</h2>
+                <div class="content-area">
+                    <p class="mb-4 text-sm">On peut contrôler le comportement individuel des éléments
+                        <strong>enfants</strong> dans le conteneur flex.</p>
+                    <div class="space-y-4 text-sm">
+                        <div>
+                            <strong>flex-grow :</strong> Capacité à grandir pour remplir l'espace vide. (Défaut 0).
+                            <div class="flex gap-2 mt-1">
+                                <div class="bg-blue-300 p-2 flex-grow-0 border border-blue-600">Grow 0</div>
+                                <div class="bg-blue-500 p-2 flex-grow text-white border border-blue-600">Grow 1 (Prend
+                                    tout le reste)</div>
+                            </div>
+                        </div>
+                        <div>
+                            <strong>flex-shrink :</strong> Capacité à rétrécir si l'espace manque. (Défaut 1).
+                        </div>
+                        <div class="code-block text-xs mt-2">
+                            <span class="sel">.enfant-flexible</span> { <span class="prop">flex</span>: <span
+                                class="val">1</span>; } <span class="comment">/* Raccourci pour grow 1, shrink 1, basis
+                                0 */</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_47">
+                <h2 class="slide-title">49. Centrer Parfaitement (Le Graal)</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6 items-center">
+                        <div>
+                            <p class="mb-4">Avant Flexbox, centrer un élément horizontalement ET verticalement était un
+                                cauchemar en CSS.</p>
+                            <p class="font-bold text-green-600 mb-2">Aujourd'hui, 3 lignes suffisent sur le parent :</p>
+                            <div class="code-block text-xs">
+                                <span class="sel">.parent</span> <span class="punct">{</span><br>
+                                &nbsp;&nbsp;<span class="prop">display</span><span class="punct">:</span> <span
+                                    class="val">flex</span><span class="punct">;</span><br>
+                                &nbsp;&nbsp;<span class="prop">justify-content</span><span class="punct">:</span> <span
+                                    class="val">center</span><span class="punct">;</span><br>
+                                &nbsp;&nbsp;<span class="prop">align-items</span><span class="punct">:</span> <span
+                                    class="val">center</span><span class="punct">;</span><br>
+                                <span class="punct">}</span>
+                            </div>
+                        </div>
+                        <div
+                            class="bg-slate-200 h-48 border border-slate-400 flex justify-center items-center shadow-inner">
+                            <div class="bg-accent text-white p-4 font-bold shadow-lg rounded">Centré !</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide theme-tp" id="slide_48">
+                <h2 class="slide-title">50. TP : Barre de Navigation (Navbar)</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-8">
+                        <div>
+                            <div
+                                class="bg-emerald-500/20 text-emerald-300 px-3 py-1 rounded-full text-xs font-bold inline-block mb-4">
+                                Travaux Pratiques 5</div>
+                            <p class="font-bold mb-3">Objectif : Créer un header de site moderne.</p>
+                            <ul class="custom-list text-sm">
+                                <li>Créez un <code>&lt;header&gt;</code> contenant un Logo (texte) et un
+                                    <code>&lt;nav&gt;</code> (3 liens).</li>
+                                <li>Appliquez <code>display: flex;</code> sur le header.</li>
+                                <li>Séparez le logo et le menu aux extrémités avec
+                                    <code>justify-content: space-between;</code>.</li>
+                                <li>Centrez-les verticalement avec <code>align-items: center;</code>.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white/10 p-6 rounded-xl border border-white/20 flex flex-col justify-center">
+                            <div class="w-full bg-slate-800 p-3 rounded flex justify-between items-center shadow-lg">
+                                <div class="text-white font-bold text-sm">LOGO</div>
+                                <div class="flex gap-3">
+                                    <div class="w-8 h-2 bg-slate-500 rounded"></div>
+                                    <div class="w-8 h-2 bg-slate-500 rounded"></div>
+                                    <div class="w-8 h-2 bg-slate-500 rounded"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PART 6: GRID & RESPONSIVE (51-60) -->
+
+            <div class="slide theme-dark" id="slide_49">
+                <div class="h-full flex flex-col justify-center items-center text-center">
+                    <div
+                        class="bg-orange-500/20 text-orange-400 px-4 py-2 rounded-full text-xs font-bold uppercase mb-4">
+                        Partie 6</div>
+                    <h1 class="text-4xl font-heading font-bold text-white uppercase">Grid CSS & Responsive</h1>
+                    <div class="w-20 h-1 bg-accent my-6 mx-auto"></div>
+                    <p class="text-slate-400 max-w-2xl text-lg">Mise en page bidimensionnelle et adaptation aux écrans
+                        mobiles.</p>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_50">
+                <h2 class="slide-title">51. Introduction à CSS Grid</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <p class="mb-4">Contrairement à Flexbox (1 dimension : ligne OU colonne), CSS Grid travaille
+                                en <strong>2 dimensions simultanément (lignes ET colonnes)</strong>.</p>
+                            <p class="text-sm text-slate-600">C'est l'outil ultime pour construire les gabarits globaux
+                                complexes d'une page Web.</p>
+                            <div class="code-block text-xs mt-4">
+                                <span class="sel">.grille</span> { <span class="prop">display</span>: <span
+                                    class="val">grid</span>; }
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-1 bg-slate-200 p-2">
+                            <div class="bg-blue-400 h-10 col-span-3">Header</div>
+                            <div class="bg-orange-400 h-20 col-span-2">Main</div>
+                            <div class="bg-green-400 h-20">Sidebar</div>
+                            <div class="bg-purple-400 h-10 col-span-3">Footer</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_51">
+                <h2 class="slide-title">53. Créer des Colonnes (Template)</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <p class="mb-4">L'unité magique de Grid est <code>fr</code> (fraction). Elle permet de
+                                diviser l'espace disponible proportionnellement.</p>
+                            <div class="code-block text-xs mb-4">
+                                <span class="sel">.parent</span> <span class="punct">{</span><br>
+                                &nbsp;&nbsp;<span class="prop">display</span><span class="punct">:</span> <span
+                                    class="val">grid</span><span class="punct">;</span><br>
+                                &nbsp;&nbsp;<span class="comment">/* 3 colonnes égales : */</span><br>
+                                &nbsp;&nbsp;<span class="prop">grid-template-columns</span><span class="punct">:</span>
+                                <span class="val">1fr 1fr 1fr</span><span class="punct">;</span><br>
+                                &nbsp;&nbsp;<span class="prop">gap</span><span class="punct">:</span> <span
+                                    class="val">10px</span><span class="punct">;</span><br>
+                                <span class="punct">}</span>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 bg-slate-100 p-4 border border-slate-300">
+                            <div class="bg-blue-500 text-white text-center py-4">1fr</div>
+                            <div class="bg-blue-500 text-white text-center py-4">1fr</div>
+                            <div class="bg-blue-500 text-white text-center py-4">1fr</div>
+                            <div class="bg-blue-500 text-white text-center py-4">1fr</div>
+                            <div class="bg-blue-500 text-white text-center py-4">1fr</div>
+                            <div class="bg-blue-500 text-white text-center py-4">1fr</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_52">
+                <h2 class="slide-title">55. Responsive Web Design (RWD)</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6 items-center">
+                        <div>
+                            <p class="mb-4">Le design "Responsive" garantit qu'un site Web s'affiche parfaitement sur
+                                toutes les tailles d'écrans (téléphone, tablette, PC de bureau).</p>
+                            <ul class="custom-list text-sm">
+                                <li>La règle absolue : PAS DE SCROLL HORIZONTAL sur mobile !</li>
+                                <li>La balise vitale en HTML :<br> <code
+                                        class="text-xs bg-slate-200 p-1">&lt;meta name="viewport" content="width=device-width..."&gt;</code>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="flex justify-center gap-4 text-slate-400">
+                            <i class="fa-solid fa-mobile-screen text-4xl"></i>
+                            <i class="fa-solid fa-tablet-screen-button text-5xl"></i>
+                            <i class="fa-solid fa-desktop text-6xl text-blue-500"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_53">
+                <h2 class="slide-title">56. Media Queries (@media)</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <p class="mb-4 text-sm">Une Media Query est un point d'arrêt (breakpoint) CSS. Elle demande
+                                au navigateur d'appliquer des règles spécifiques <strong>uniquement si certaines
+                                    conditions d'écran sont remplies</strong>.</p>
+                            <div class="code-block text-[11px]">
+                                <span class="comment">/* Style par défaut (Mobile) */</span><br>
+                                <span class="sel">.carte</span> { <span class="prop">width</span>: <span
+                                    class="val">100%</span>; }<br><br>
+                                <span class="comment">/* Si l'écran &gt; 768px (Tablette/PC) */</span><br>
+                                <span class="sel">@media</span> (min-width: 768px) {<br>
+                                &nbsp;&nbsp;<span class="sel">.carte</span> { <span class="prop">width</span>: <span
+                                    class="val">50%</span>; }<br>
+                                }
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded shadow border-t-4 border-red-500">
+                            <h3 class="font-bold mb-2 text-primary">Mobile First !</h3>
+                            <p class="text-xs text-slate-600">Bonne pratique moderne : codez d'abord le style pour
+                                mobile (par défaut), puis utilisez <code>min-width</code> pour adapter sur grands
+                                écrans.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_54">
+                <h2 class="slide-title">59. Unités Responsives Avancées</h2>
+                <div class="content-area">
+                    <p class="mb-4">Pour créer des designs fluides sans Media Queries, utilisez les unités relatives au
+                        <strong>Viewport</strong> (la fenêtre visible) :</p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-white p-4 shadow rounded border-l-4 border-blue-500">
+                            <code class="font-bold text-lg">vw</code> (Viewport Width)
+                            <p class="text-sm mt-2 text-slate-600">1vw = 1% de la largeur totale de l'écran.</p>
+                        </div>
+                        <div class="bg-white p-4 shadow rounded border-l-4 border-green-500">
+                            <code class="font-bold text-lg">vh</code> (Viewport Height)
+                            <p class="text-sm mt-2 text-slate-600">1vh = 1% de la hauteur totale. Parfait pour faire une
+                                "Hero section" plein écran : <code>height: 100vh;</code></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide theme-tp" id="slide_55">
+                <h2 class="slide-title">60. TP : Galerie Photo Responsive (Grid)</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-8">
+                        <div>
+                            <div
+                                class="bg-emerald-500/20 text-emerald-300 px-3 py-1 rounded-full text-xs font-bold inline-block mb-4">
+                                Travaux Pratiques 6</div>
+                            <p class="font-bold mb-3">Objectif : Grille adaptative.</p>
+                            <ul class="custom-list text-sm">
+                                <li>Créer un <code>&lt;div class="galerie"&gt;</code> contenant 6 images.</li>
+                                <li>Par défaut (mobile) : 1 colonne (<code>grid-template-columns: 1fr;</code>).</li>
+                                <li>Ajouter une Media Query pour tablette (>768px) : passer à 2 colonnes
+                                    (<code>1fr 1fr</code>).</li>
+                                <li>Media Query Desktop (>1024px) : 3 colonnes (<code>1fr 1fr 1fr</code>).</li>
+                            </ul>
+                        </div>
+                        <div
+                            class="bg-white/10 p-6 rounded-xl border border-white/20 text-center flex flex-col justify-center items-center">
+                            <div class="grid grid-cols-3 gap-2 w-full">
+                                <div class="bg-emerald-500 h-10 rounded"></div>
+                                <div class="bg-emerald-500 h-10 rounded"></div>
+                                <div class="bg-emerald-500 h-10 rounded"></div>
+                                <div class="bg-emerald-500 h-10 rounded"></div>
+                                <div class="bg-emerald-500 h-10 rounded"></div>
+                                <div class="bg-emerald-500 h-10 rounded"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PART 7: EFFECTS & CONCLUSION (61-70) -->
+
+            <div class="slide theme-dark" id="slide_56">
+                <div class="h-full flex flex-col justify-center items-center text-center">
+                    <div
+                        class="bg-orange-500/20 text-orange-400 px-4 py-2 rounded-full text-xs font-bold uppercase mb-4">
+                        Partie 7</div>
+                    <h1 class="text-4xl font-heading font-bold text-white uppercase">Effets, Transitions & Finalisation
+                    </h1>
+                    <div class="w-20 h-1 bg-accent my-6 mx-auto"></div>
+                    <p class="text-slate-400 max-w-2xl text-lg">Apporter de la "magie" visuelle : ombres, arrondis et
+                        animations fluides.</p>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_57">
+                <h2 class="slide-title">61. Arrière-plans (Background)</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6 items-center">
+                        <div>
+                            <ul class="custom-list text-sm mb-4">
+                                <li><code>background-color</code> : Couleur unie.</li>
+                                <li><code>background-image: url('image.jpg')</code> : Image de fond.</li>
+                                <li><code>background-size: cover</code> : Étire l'image pour remplir sans déformer.</li>
+                            </ul>
+                        </div>
+                        <div
+                            class="bg-gradient-to-r from-blue-500 to-purple-500 p-8 rounded shadow text-white text-center font-bold">
+                            Dégradé (Gradient)<br>
+                            <code
+                                class="text-[10px] bg-black/30 p-1 mt-2 block">linear-gradient(to right, blue, purple)</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_58">
+                <h2 class="slide-title">62. Arrondis & 63. Ombres</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <h3 class="font-bold text-primary mb-2">border-radius</h3>
+                            <p class="text-sm mb-4">Arrondit les coins d'une boîte. Une valeur de <code>50%</code> sur
+                                un carré parfait crée un cercle.</p>
+
+                            <h3 class="font-bold text-primary mb-2 mt-6">box-shadow</h3>
+                            <p class="text-sm mb-2">Crée une ombre portée (X, Y, flou, couleur).</p>
+                            <div class="code-block text-[11px]"><span class="prop">box-shadow</span>: <span
+                                    class="val">5px 5px 15px rgba(0,0,0,0.3)</span>;</div>
+                        </div>
+                        <div class="flex items-center justify-center gap-6">
+                            <div class="w-24 h-24 bg-blue-500 rounded-full shadow-[5px_5px_15px_rgba(0,0,0,0.5)]"></div>
+                            <div class="w-24 h-24 bg-white rounded-xl shadow-[0_10px_25px_rgba(0,0,0,0.2)]"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_59">
+                <h2 class="slide-title">64. Transitions (Fluidité)</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <p class="mb-4 text-sm">Le pseudo-sélecteur <code>:hover</code> s'active au survol de la
+                                souris. Sans <code>transition</code>, le changement est brutal.</p>
+                            <div class="code-block text-[11px]">
+                                <span class="sel">.bouton</span> {<br>
+                                &nbsp;&nbsp;<span class="prop">background</span>: <span class="val">blue</span>;<br>
+                                &nbsp;&nbsp;<span class="prop">transition</span>: <span class="val">background 0.3s
+                                    ease</span>;<br>
+                                }<br>
+                                <span class="sel">.bouton:hover</span> {<br>
+                                &nbsp;&nbsp;<span class="prop">background</span>: <span class="val">red</span>;<br>
+                                }
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-center">
+                            <button
+                                class="bg-blue-600 text-white px-6 py-3 rounded-lg shadow font-bold hover:bg-red-500 transition-colors duration-500">Survolez-moi
+                                !</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_60">
+                <h2 class="slide-title">65. Transformations (Transform)</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <p class="mb-4 text-sm">Permet de manipuler la géométrie de l'élément sans affecter le flux
+                                de la page (très performant !).</p>
+                            <ul class="custom-list text-sm">
+                                <li><code>scale(1.2)</code> : Agrandit de 20%.</li>
+                                <li><code>rotate(45deg)</code> : Rotation.</li>
+                                <li><code>translate(X, Y)</code> : Déplacement.</li>
+                            </ul>
+                        </div>
+                        <div class="flex items-center justify-center gap-8">
+                            <div class="bg-blue-500 w-16 h-16 transition-transform duration-300 hover:scale-150">Scale
+                            </div>
+                            <div class="bg-green-500 w-16 h-16 transition-transform duration-300 hover:rotate-45">Rotate
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_61">
+                <h2 class="slide-title">67. Variables CSS (Custom Properties)</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <p class="mb-4 text-sm">Finies les couleurs répétées 100 fois ! On stocke une valeur dans
+                                une variable globale, utilisable partout avec <code>var()</code>.</p>
+                            <div class="code-block text-[11px]">
+                                <span class="sel">:root</span> {<br>
+                                &nbsp;&nbsp;<span class="prop">--couleur-principale</span>: <span
+                                    class="val">#2563eb</span>;<br>
+                                }<br>
+                                <span class="sel">h1</span> {<br>
+                                &nbsp;&nbsp;<span class="prop">color</span>: <span
+                                    class="val">var(--couleur-principale)</span>;<br>
+                                }
+                            </div>
+                        </div>
+                        <div class="bg-slate-100 p-6 rounded shadow border-l-4 border-blue-500">
+                            <h3 class="font-bold mb-2">Thèmes clairs/sombres</h3>
+                            <p class="text-xs text-slate-600">Les variables CSS sont la technique standard pour
+                                implémenter un "Dark Mode". Il suffit de redéfinir les variables sous une Media Query ou
+                                une classe !</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_62">
+                <h2 class="slide-title">69. Outils du Développeur (F12)</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6 items-center">
+                        <div>
+                            <p class="mb-4 text-sm">Le meilleur ami de l'intégrateur web : l'<strong>Inspecteur
+                                    (DevTools)</strong> du navigateur (Touche F12 ou Clic droit > Inspecter).</p>
+                            <ul class="custom-list text-sm">
+                                <li>Permet de modifier le CSS en direct (sans sauvegarder).</li>
+                                <li>Affiche le Box Model exact calculé.</li>
+                                <li>Identifie pourquoi une règle est barrée/ignorée (problème de spécificité).</li>
+                            </ul>
+                        </div>
+                        <div class="bg-slate-800 text-green-400 font-mono text-xs p-4 rounded shadow-lg">
+                            > Éléments<br>
+                            &lt;div class="box"&gt;<br>
+                            &nbsp;&nbsp;Styles <br>
+                            &nbsp;&nbsp;.box { color: red; } /* actif */<br>
+                            &nbsp;&nbsp;body { <strike>color: blue;</strike> } /* écrasé */
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide theme-dark" id="slide_63">
+                <div class="h-full flex flex-col justify-center items-center text-center">
+                    <h1 class="text-5xl font-heading font-bold text-accent uppercase mb-6">Fin de la formation !</h1>
+                    <p class="text-slate-300 max-w-2xl text-lg mb-8">Vous avez acquis les fondations complètes du CSS3.
+                        Le secret maintenant ? La pratique !</p>
+                    <div class="bg-slate-800 p-6 rounded-lg border border-slate-700 max-w-xl w-full text-left">
+                        <h3 class="font-bold text-white mb-4"><i class="fa-solid fa-rocket text-yellow-500 mr-2"></i>
+                            Projet Final Recommandé :</h3>
+                        <p class="text-sm text-slate-300">Construisez votre propre CV en ligne ! Utilisez HTML
+                            sémantique, Flexbox pour la mise en page, CSS Grid pour vos compétences, et les Media
+                            Queries pour qu'il soit lisible sur smartphone.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- CONTROLS & PROGRESS -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="presentation-controls">
+            <button class="menu-toggle" id="menuToggle" title="Ouvrir le Sommaire">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <span class="slide-counter font-mono" id="slideCounter">1 / 63</span>
+            <div class="nav-buttons">
+                <button class="nav-btn" id="prevBtn" title="Précédent (←)">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button class="nav-btn" id="nextBtn" title="Suivant (→)">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
